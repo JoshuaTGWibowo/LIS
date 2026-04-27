@@ -1,0 +1,3 @@
+pnpm exec lint-staged
+pnpm devlog:index
+git add docs/devlog/README.md

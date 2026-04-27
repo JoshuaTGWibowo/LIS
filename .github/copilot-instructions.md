@@ -47,6 +47,7 @@ These are easy to get wrong — they are **business rules**, not UI niceties:
 ## Data model conventions
 
 Follow the schema in PRD §3.6 verbatim — field names, FKs, and enums are referenced throughout the PRD. Notably:
+
 - `Result` carries both `numeric_value` and `text_value` (nullable) — blood typing and morphology are text; CBC analytes are numeric.
 - `ReferenceRange.sex` includes `ANY`; `age_min`/`age_max` are nullable (open-ended ranges).
 - The hematology test catalog to seed is fixed in **FR-02.4** (CBC, CBC+Diff, ESR, Peripheral Smear, PT, aPTT, D-Dimer, ABO+Rh).

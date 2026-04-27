@@ -11,22 +11,22 @@ Hematology LIS — Product Requirements Document & Project Plan
 
 1. Executive Summary
 2. Project Plan
-    - 2.1 Objectives
-    - 2.2 Scope
-    - 2.3 Assumptions & Constraints
-    - 2.4 Milestones & Timeline
-    - 2.5 Suggested Tech Stack
-    - 2.6 Risks & Mitigations
+   - 2.1 Objectives
+   - 2.2 Scope
+   - 2.3 Assumptions & Constraints
+   - 2.4 Milestones & Timeline
+   - 2.5 Suggested Tech Stack
+   - 2.6 Risks & Mitigations
 3. Product Requirements Document (PRD)
-    - 3.1 Product Vision
-    - 3.2 Target Users & Personas
-    - 3.3 User Stories
-    - 3.4 Functional Requirements
-    - 3.5 Non-Functional Requirements
-    - 3.6 Data Models
-    - 3.7 UI/UX Considerations
-    - 3.8 Out of Scope (Prototype)
-    - 3.9 Future Roadmap
+   - 3.1 Product Vision
+   - 3.2 Target Users & Personas
+   - 3.3 User Stories
+   - 3.4 Functional Requirements
+   - 3.5 Non-Functional Requirements
+   - 3.6 Data Models
+   - 3.7 UI/UX Considerations
+   - 3.8 Out of Scope (Prototype)
+   - 3.9 Future Roadmap
 
 ---
 
@@ -72,55 +72,55 @@ The immediate goal is to serve as a working prototype for presentation to an Ind
 
 ### 2.3 Assumptions & Constraints
 
-| Item | Detail |
-| --- | --- |
-| Regulatory | Prototype only — full Kemenkes compliance deferred to production |
-| Language | UI in English (Bahasa Indonesia support in production phase) |
-| Hosting | Local / demo server for presentation; no production deployment required yet |
+| Item       | Detail                                                                      |
+| ---------- | --------------------------------------------------------------------------- |
+| Regulatory | Prototype only — full Kemenkes compliance deferred to production            |
+| Language   | UI in English (Bahasa Indonesia support in production phase)                |
+| Hosting    | Local / demo server for presentation; no production deployment required yet |
 
 ---
 
 ### 2.4 Milestones & Timeline
 
-| Step | Milestone | Deliverables |
-| --- | --- | --- |
-| 1 | Project Setup | Repo, CI/CD pipeline, DB schema, dev environment |
-| 2 | Core Data Layer | Patient model, test catalog, order model, DB migrations |
-| 3 | Patient & Order Management | Patient registration UI, test order creation, accession number generation |
-| 4 | Specimen Tracking | Sample receipt workflow, status state machine (Ordered → Received → In Progress → Completed) |
-| 5 | Result Entry | Result entry form, reference range engine, auto-flagging (L/N/H/C) |
-| 6 | Verification Workflow | Supervisor review/verification screen, delta check concept |
-| 7 | Report Generation | PDF result report (patient info, test results, flags, reference ranges, authorizing staff) |
-| 8 | User Management & Audit | Roles & permissions, login/auth, audit log viewer |
-| 9 | Polish & Testing | UI polish, edge case testing, sample data population |
-| 10 | Presentation Prep | Demo script, walkthrough deck, deployment to demo server |
+| Step | Milestone                  | Deliverables                                                                                 |
+| ---- | -------------------------- | -------------------------------------------------------------------------------------------- |
+| 1    | Project Setup              | Repo, CI/CD pipeline, DB schema, dev environment                                             |
+| 2    | Core Data Layer            | Patient model, test catalog, order model, DB migrations                                      |
+| 3    | Patient & Order Management | Patient registration UI, test order creation, accession number generation                    |
+| 4    | Specimen Tracking          | Sample receipt workflow, status state machine (Ordered → Received → In Progress → Completed) |
+| 5    | Result Entry               | Result entry form, reference range engine, auto-flagging (L/N/H/C)                           |
+| 6    | Verification Workflow      | Supervisor review/verification screen, delta check concept                                   |
+| 7    | Report Generation          | PDF result report (patient info, test results, flags, reference ranges, authorizing staff)   |
+| 8    | User Management & Audit    | Roles & permissions, login/auth, audit log viewer                                            |
+| 9    | Polish & Testing           | UI polish, edge case testing, sample data population                                         |
+| 10   | Presentation Prep          | Demo script, walkthrough deck, deployment to demo server                                     |
 
 ---
 
 ### 2.5 Suggested Tech Stack
 
-| Layer | Recommendation | Rationale |
-| --- | --- | --- |
-| **Frontend** | React + TypeScript + Tailwind CSS | Modern, component-based; fast to prototype with |
-| **Backend** | Node.js (Express) or Python (FastAPI) | Both are fast to develop with and well-supported |
-| **Database** | PostgreSQL | Relational structure fits lab data well; robust, free |
-| **Auth** | JWT + bcrypt | Lightweight, stateless, easy to implement |
-| **PDF Reports** | PDFKit (Node) or WeasyPrint (Python) | Generates professional PDF result reports |
-| **ORM** | Prisma (Node) or SQLAlchemy (Python) | Simplifies DB interactions and migrations |
-| **Hosting (Demo)** | Railway, Render, or a basic VPS | Free/cheap tiers sufficient for a prototype demo |
-| **Version Control** | Git + GitHub/GitLab | Standard; allows code sharing with the client |
+| Layer               | Recommendation                        | Rationale                                             |
+| ------------------- | ------------------------------------- | ----------------------------------------------------- |
+| **Frontend**        | React + TypeScript + Tailwind CSS     | Modern, component-based; fast to prototype with       |
+| **Backend**         | Node.js (Express) or Python (FastAPI) | Both are fast to develop with and well-supported      |
+| **Database**        | PostgreSQL                            | Relational structure fits lab data well; robust, free |
+| **Auth**            | JWT + bcrypt                          | Lightweight, stateless, easy to implement             |
+| **PDF Reports**     | PDFKit (Node) or WeasyPrint (Python)  | Generates professional PDF result reports             |
+| **ORM**             | Prisma (Node) or SQLAlchemy (Python)  | Simplifies DB interactions and migrations             |
+| **Hosting (Demo)**  | Railway, Render, or a basic VPS       | Free/cheap tiers sufficient for a prototype demo      |
+| **Version Control** | Git + GitHub/GitLab                   | Standard; allows code sharing with the client         |
 
 ---
 
 ### 2.6 Risks & Mitigations
 
-| Risk | Likelihood | Impact | Mitigation |
-| --- | --- | --- | --- |
-| Scope creep during prototype | Medium | High | Strictly enforce the "Hematology only" scope boundary |
-| Reference range accuracy | Medium | High | Use internationally published reference ranges (WHO, CLSI); clearly label as configurable |
-| Demo environment instability | Low | High | Test demo environment 48hrs before presentation; prepare offline fallback |
-| Indonesian regulatory misalignment | Low | Medium | Frame prototype as pre-compliance; outline Kemenkes compliance roadmap for full version |
-| Solo developer burnout / delays | Medium | High | Use the 10-week timeline conservatively; cut polish before cutting features |
+| Risk                               | Likelihood | Impact | Mitigation                                                                                |
+| ---------------------------------- | ---------- | ------ | ----------------------------------------------------------------------------------------- |
+| Scope creep during prototype       | Medium     | High   | Strictly enforce the "Hematology only" scope boundary                                     |
+| Reference range accuracy           | Medium     | High   | Use internationally published reference ranges (WHO, CLSI); clearly label as configurable |
+| Demo environment instability       | Low        | High   | Test demo environment 48hrs before presentation; prepare offline fallback                 |
+| Indonesian regulatory misalignment | Low        | Medium | Frame prototype as pre-compliance; outline Kemenkes compliance roadmap for full version   |
+| Solo developer burnout / delays    | Medium     | High   | Use the 10-week timeline conservatively; cut polish before cutting features               |
 
 ---
 
@@ -129,7 +129,6 @@ The immediate goal is to serve as a working prototype for presentation to an Ind
 ### 3.1 Product Vision
 
 > **"To provide Indonesian clinical laboratories with a reliable, intuitive, and locally-relevant Laboratory Information System that improves result turnaround time, reduces manual errors, and ensures traceability across the entire specimen lifecycle."**
-> 
 
 The Hematology LIS prototype demonstrates this vision in one discipline, serving as a proof of capability for a full multi-discipline LIS.
 
@@ -209,100 +208,100 @@ The Hematology LIS prototype demonstrates this vision in one discipline, serving
 
 ### FR-01: Patient Management
 
-| ID | Requirement |
-| --- | --- |
+| ID      | Requirement                                                                                                                   |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | FR-01.1 | System shall allow creation of a patient record with: Full Name, Date of Birth, Sex, National ID (NIK), Address, Phone Number |
-| FR-01.2 | System shall generate a unique Medical Record Number (MRN) for each patient |
-| FR-01.3 | System shall support searching patients by name, NIK, or MRN |
-| FR-01.4 | System shall allow updating patient demographic information, with changes logged in the audit trail |
+| FR-01.2 | System shall generate a unique Medical Record Number (MRN) for each patient                                                   |
+| FR-01.3 | System shall support searching patients by name, NIK, or MRN                                                                  |
+| FR-01.4 | System shall allow updating patient demographic information, with changes logged in the audit trail                           |
 
 ### FR-02: Test Catalog
 
-| ID | Requirement |
-| --- | --- |
-| FR-02.1 | System shall maintain a configurable catalog of Hematology tests and panels |
-| FR-02.2 | Each test shall have: Test Code, Test Name, Panel (if applicable), Analytes, Units, and Reference Ranges |
-| FR-02.3 | Reference ranges shall be configurable by: Sex (Male/Female) and Age Range |
+| ID      | Requirement                                                                                                                                                                                                                                                                              |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-02.1 | System shall maintain a configurable catalog of Hematology tests and panels                                                                                                                                                                                                              |
+| FR-02.2 | Each test shall have: Test Code, Test Name, Panel (if applicable), Analytes, Units, and Reference Ranges                                                                                                                                                                                 |
+| FR-02.3 | Reference ranges shall be configurable by: Sex (Male/Female) and Age Range                                                                                                                                                                                                               |
 | FR-02.4 | The following panels shall be included in the prototype catalog: Complete Blood Count (CBC), CBC + Differential, Erythrocyte Sedimentation Rate (ESR), Peripheral Blood Smear, Prothrombin Time (PT), Activated Partial Thromboplastin Time (aPTT), D-Dimer, Blood Typing (ABO + Rhesus) |
 
 ### FR-03: Order Management
 
-| ID | Requirement |
-| --- | --- |
-| FR-03.1 | System shall allow creation of a test order linked to a patient |
-| FR-03.2 | System shall generate a unique Accession Number for each order |
+| ID      | Requirement                                                                                                                                          |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-03.1 | System shall allow creation of a test order linked to a patient                                                                                      |
+| FR-03.2 | System shall generate a unique Accession Number for each order                                                                                       |
 | FR-03.3 | An order shall capture: Patient, Ordering Clinician (name), Priority (Routine / Urgent / STAT), Specimen Type, Clinical Notes, and Ordered Date/Time |
-| FR-03.4 | Multiple tests/panels may be included in a single order |
-| FR-03.5 | System shall display an order worklist filterable by: Status, Date Range, Priority, and Assigned Technician |
+| FR-03.4 | Multiple tests/panels may be included in a single order                                                                                              |
+| FR-03.5 | System shall display an order worklist filterable by: Status, Date Range, Priority, and Assigned Technician                                          |
 
 ### FR-04: Specimen Tracking
 
-| ID | Requirement |
-| --- | --- |
+| ID      | Requirement                                                                                                                                     |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-04.1 | Each order shall have a specimen status tracked through the following states: Ordered → Received → In Progress → Resulted → Verified → Released |
-| FR-04.2 | System shall record the timestamp and user for each status transition |
-| FR-04.3 | System shall display a specimen status indicator on the worklist |
+| FR-04.2 | System shall record the timestamp and user for each status transition                                                                           |
+| FR-04.3 | System shall display a specimen status indicator on the worklist                                                                                |
 
 ### FR-05: Result Entry
 
-| ID | Requirement |
-| --- | --- |
-| FR-05.1 | System shall provide a result entry form per order, listing all analytes in the ordered test(s) |
-| FR-05.2 | Technician shall be able to enter numeric values, text values (e.g., blood type), or morphology observations |
-| FR-05.3 | On save, the system shall automatically compare each result against the applicable reference range |
+| ID      | Requirement                                                                                                                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| FR-05.1 | System shall provide a result entry form per order, listing all analytes in the ordered test(s)                                      |
+| FR-05.2 | Technician shall be able to enter numeric values, text values (e.g., blood type), or morphology observations                         |
+| FR-05.3 | On save, the system shall automatically compare each result against the applicable reference range                                   |
 | FR-05.4 | The system shall apply the following flags: **L** (Low), **N** (Normal), **H** (High), **LL** (Critical Low), **HH** (Critical High) |
-| FR-05.5 | Critical value results (LL/HH) shall trigger a visible alert to the technician at time of entry |
-| FR-05.6 | System shall allow technicians to add a free-text comment per analyte or per order |
-| FR-05.7 | Results shall be saved in a "Pending Verification" state until authorized by a supervisor |
+| FR-05.5 | Critical value results (LL/HH) shall trigger a visible alert to the technician at time of entry                                      |
+| FR-05.6 | System shall allow technicians to add a free-text comment per analyte or per order                                                   |
+| FR-05.7 | Results shall be saved in a "Pending Verification" state until authorized by a supervisor                                            |
 
 ### FR-06: Verification
 
-| ID | Requirement |
-| --- | --- |
+| ID      | Requirement                                                                                               |
+| ------- | --------------------------------------------------------------------------------------------------------- |
 | FR-06.1 | Supervisors shall have a dedicated verification queue showing all orders in "Pending Verification" status |
-| FR-06.2 | Supervisor shall be able to Approve, Reject (with reason), or place a result on Hold |
-| FR-06.3 | Approved results shall transition to "Verified" and become available for report generation |
-| FR-06.4 | Rejected results shall return to the technician for correction |
+| FR-06.2 | Supervisor shall be able to Approve, Reject (with reason), or place a result on Hold                      |
+| FR-06.3 | Approved results shall transition to "Verified" and become available for report generation                |
+| FR-06.4 | Rejected results shall return to the technician for correction                                            |
 
 ### FR-07: Report Generation
 
-| ID | Requirement |
-| --- | --- |
-| FR-07.1 | System shall generate a PDF result report for any Verified order |
+| ID      | Requirement                                                                                                                                                                                                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| FR-07.1 | System shall generate a PDF result report for any Verified order                                                                                                                                                                                                                                                         |
 | FR-07.2 | The report shall contain: Lab header (name, address, logo placeholder), Patient demographics, Accession number, Order date and report date, Test results table (analyte, result, unit, reference range, flag), Critical value highlights, Technician and authorizing supervisor name + signature line, and Report footer |
-| FR-07.3 | System shall support printing the report directly from the browser |
+| FR-07.3 | System shall support printing the report directly from the browser                                                                                                                                                                                                                                                       |
 
 ### FR-08: User Management & Access Control
 
-| ID | Requirement |
-| --- | --- |
-| FR-08.1 | System shall support four roles: **Admin**, **Lab Supervisor**, **Lab Technician**, **Doctor** |
+| ID      | Requirement                                                                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-08.1 | System shall support four roles: **Admin**, **Lab Supervisor**, **Lab Technician**, **Doctor**                                                 |
 | FR-08.2 | Role permissions: Admin (full access), Supervisor (verify, configure), Technician (order, receive, result entry), Doctor (order, view reports) |
-| FR-08.3 | All login attempts shall be logged |
-| FR-08.4 | Sessions shall expire after 8 hours of inactivity |
+| FR-08.3 | All login attempts shall be logged                                                                                                             |
+| FR-08.4 | Sessions shall expire after 8 hours of inactivity                                                                                              |
 
 ### FR-09: Audit Trail
 
-| ID | Requirement |
-| --- | --- |
-| FR-09.1 | System shall log every create, update, and status change action |
+| ID      | Requirement                                                                                                          |
+| ------- | -------------------------------------------------------------------------------------------------------------------- |
+| FR-09.1 | System shall log every create, update, and status change action                                                      |
 | FR-09.2 | Each log entry shall record: User, Action, Timestamp, Affected Record ID, and Before/After values (where applicable) |
-| FR-09.3 | Admins and Supervisors shall be able to view the audit log filtered by user, date, or record |
+| FR-09.3 | Admins and Supervisors shall be able to view the audit log filtered by user, date, or record                         |
 
 ---
 
 ### 3.5 Non-Functional Requirements
 
-| Category | Requirement |
-| --- | --- |
-| **Performance** | Page load under 2 seconds on standard broadband; result save under 1 second |
-| **Usability** | Core workflows (register patient → create order → enter results → print report) completable in under 5 minutes by a trained user |
-| **Security** | Passwords hashed with bcrypt; all API endpoints require valid JWT; HTTPS enforced in production |
-| **Data Integrity** | Referential integrity enforced at the database level; no orphaned orders or results |
-| **Availability** | Demo environment: 99% uptime during presentation window |
-| **Browser Support** | Chrome, Firefox, Edge (latest versions) |
-| **Scalability** | Architecture must support future addition of test disciplines without major refactoring |
-| **Localization** | Date/time in WIB (UTC+7); number formatting aligned to Indonesian standards |
+| Category            | Requirement                                                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Performance**     | Page load under 2 seconds on standard broadband; result save under 1 second                                                      |
+| **Usability**       | Core workflows (register patient → create order → enter results → print report) completable in under 5 minutes by a trained user |
+| **Security**        | Passwords hashed with bcrypt; all API endpoints require valid JWT; HTTPS enforced in production                                  |
+| **Data Integrity**  | Referential integrity enforced at the database level; no orphaned orders or results                                              |
+| **Availability**    | Demo environment: 99% uptime during presentation window                                                                          |
+| **Browser Support** | Chrome, Firefox, Edge (latest versions)                                                                                          |
+| **Scalability**     | Architecture must support future addition of test disciplines without major refactoring                                          |
+| **Localization**    | Date/time in WIB (UTC+7); number formatting aligned to Indonesian standards                                                      |
 
 ---
 
@@ -431,10 +430,10 @@ The following are explicitly excluded from the prototype and deferred to the ful
 
 ### 3.9 Future Roadmap (Post-Prototype)
 
-| Phase | Focus |
-| --- | --- |
+| Phase       | Focus                                                                   |
+| ----------- | ----------------------------------------------------------------------- |
 | **Phase 2** | Add Chemistry, Urinalysis, and Immunology disciplines; Barcode printing |
-| **Phase 3** | Instrument interface (HL7/ASTM); QC module; Delta check |
-| **Phase 4** | HIS/EMR integration (HL7 FHIR); BPJS billing module |
-| **Phase 5** | Bahasa Indonesia localization; Multi-branch support; Mobile app |
-| **Phase 6** | Kemenkes certification; Cloud deployment; Analytics dashboard |
+| **Phase 3** | Instrument interface (HL7/ASTM); QC module; Delta check                 |
+| **Phase 4** | HIS/EMR integration (HL7 FHIR); BPJS billing module                     |
+| **Phase 5** | Bahasa Indonesia localization; Multi-branch support; Mobile app         |
+| **Phase 6** | Kemenkes certification; Cloud deployment; Analytics dashboard           |

@@ -1,0 +1,19 @@
+{
+  "name": "@lis/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "echo 'shared package is consumed via TS source; nothing to build'",
+    "test": "vitest run --dir ."
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}

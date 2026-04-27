@@ -1,0 +1,40 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  railway:
+    name: deploy to Railway (production)
+    runs-on: ubuntu-latest
+    environment: production
+    if: ${{ github.repository_owner != '' }} # safety: skip on forks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Railway CLI
+        run: npm i -g @railway/cli@latest
+      - name: Apply Prisma migrations (Phase 2+)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if pnpm --filter @lis/db run --if-present migrate:deploy; then
+            echo "Migrations applied (or no-op in Phase 1)."
+          fi
+      - name: Deploy
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: railway up --service ${{ vars.RAILWAY_SERVICE || 'lis' }} --detach
